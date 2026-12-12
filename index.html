@@ -1,169 +1,298 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="李金城，电子科技大学硕士。探索大模型推理优化、GUI Agent 与可信 AI，记录算法研究、工程实践与技术思考。">
-<meta property="og:title" content="李金城 · 算法、Agent 与工程实践">
-<meta property="og:description" content="从算法想法到可运行的系统。DraftBridge、GUI Agent、EdgeStack 与口令安全研究。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08171b">
+<meta name="description" content="李金城，电子科技大学硕士研究生，2028 届。分享大模型推理优化、移动端 GUI Agent、端侧部署与口令安全领域的项目、论文和实践。">
+<meta property="og:title" content="李金城 · LeeBlog">
+<meta property="og:description" content="从 DraftBridge 的推测解码，到能在 Android 真机上操作的 GUI Agent。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leegensteven.github.io/LeeBlog/">
-<meta name="theme-color" content="#edf1f7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23274438'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='40' fill='%23f5f4ef'%3EL%3C/text%3E%3C/svg%3E">
-<title>李金城 · Lee Jincheng — 算法与 Agent</title>
-<script>try{if(localStorage.getItem('lee-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<style>
-:root{--bg:#f5f4ef;--surface:#fffefa;--ink:#222c27;--muted:#637068;--line:#d9ddd5;--accent:#345b47;--soft:#e7ece3;--hero:#172f58;--hero-ink:#f5f5e9;--gold:#a9c9ff;--radius:16px;--sans:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--mono:"SFMono-Regular",Consolas,monospace}
-:root[data-theme=dark]{--bg:#141d18;--surface:#1c2821;--ink:#ecede5;--muted:#afbbb1;--line:#38483c;--accent:#b6d6a9;--soft:#293a2d;--hero:#21382b;--hero-ink:#f5f5e9;--gold:#a9c9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button,a,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}button{background:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25}svg{display:block}::selection{background:var(--accent);color:var(--bg)}[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 80px));margin:auto}.mono,.eyebrow{font:11px/1.6 var(--mono);letter-spacing:.13em}.muted{color:var(--muted)}.skip{position:fixed;left:20px;top:-80px;z-index:100;background:var(--surface);padding:12px}.skip:focus{top:12px}
-.header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}.nav{height:80px;display:flex;align-items:center;gap:34px}.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-weight:650;white-space:nowrap}.brand-symbol{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;font:24px var(--serif)}.brand small{font:11px var(--mono);color:var(--muted);margin-left:4px}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:13px;color:var(--muted);position:relative;padding:9px 0}.nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}.nav-links a[aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}.nav-tools{display:flex;gap:8px}.icon-button{border:1px solid var(--line);border-radius:50%;height:36px;width:36px;display:grid;place-items:center;transition:background .2s}.icon-button:hover{background:var(--soft)}.menu-toggle{display:none}.sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
-.hero{padding:70px 0 0}.hero-top{display:flex;justify-content:space-between;color:var(--muted);padding-bottom:24px;border-bottom:1px solid var(--line)}.status{display:inline-flex;align-items:center;gap:8px;font-size:12px}.status:before{content:"";height:6px;width:6px;border-radius:50%;background:var(--accent)}.hero-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:65px;align-items:center;padding:58px 0 60px}.hero-title{font:clamp(58px,6.2vw,86px)/1.13 var(--serif);letter-spacing:-.04em}.hero-title span{display:block;font-size:.45em;letter-spacing:-.025em;margin-top:14px;font-style:italic;color:var(--muted)}.hero-copy{font-size:18px;line-height:1.9;max-width:510px;margin-top:30px}.hero-copy strong{font-weight:600;color:var(--accent)}.hero-sub{margin:15px 0 27px;color:var(--muted);font-size:14px;max-width:490px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:28px;border:1px solid var(--line);border-radius:6px;padding:11px 19px;font-size:13px;transition:background .2s,transform .2s}.button:hover{background:var(--soft);transform:translateY(-2px)}.button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}.button.primary:hover{filter:brightness(1.1)}
-.lab{background:var(--hero);color:var(--hero-ink);border-radius:var(--radius);padding:25px 28px 22px;position:relative;overflow:hidden;min-height:365px}.lab-head{display:flex;justify-content:space-between;align-items:center;color:#d4decd}.lab-head .dots{letter-spacing:5px;color:#9bac9a}.lab svg{width:100%;height:215px;margin:9px 0}.lab-bottom{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #536653;padding-top:15px}.lab-bottom p{font:21px var(--serif);font-style:italic}.lab-bottom span{font:10px var(--mono);color:#c7d4c2}.lab-node{transition:fill .25s}.lab:hover .lab-node{fill:#a9c9ff}.hero-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.fact{padding:25px 25px 25px 0}.fact+.fact{border-left:1px solid var(--line);padding-left:30px}.fact b{font:31px var(--serif);margin-right:10px}.fact span{font-size:12px;color:var(--muted)}.fact small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.section-label{display:flex;align-items:center;gap:12px;color:var(--muted);margin-bottom:13px}.section-label:before{content:"";width:22px;height:1px;background:var(--accent)}h2{font:34px/1.3 var(--serif);letter-spacing:-.03em}.section-head>p{font-size:13px;color:var(--muted);max-width:330px}.text-link{display:inline-flex;gap:10px;align-items:center;color:var(--accent);font-size:13px;border-bottom:1px solid transparent}.text-link:hover{border-color:currentColor}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.filter{border:1px solid var(--line);border-radius:30px;padding:7px 17px;font-size:12px}.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.filter:hover{border-color:var(--accent)}.filter-count{margin-left:auto;align-self:center;color:var(--muted);font-size:12px}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .2s,box-shadow .2s;position:relative}.project:hover{border-color:var(--accent);box-shadow:0 8px 24px #15281a08}.project.featured{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:45px;padding:36px}.project-top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px}.tag{font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}.tag.green{background:var(--soft);color:var(--accent);border-color:var(--soft)}.project h3{font:30px var(--serif);letter-spacing:-.03em}.project h3.cn{font:600 22px var(--sans);letter-spacing:0}.subtitle{color:var(--muted);font-size:13px;margin:7px 0 17px}.description{font-size:14px;line-height:1.95}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.tags span{font:11px/1.6 var(--mono);background:var(--soft);color:var(--accent);border-radius:4px;padding:3px 8px}.project-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--muted)}details{border-top:1px solid var(--line);margin-top:19px;padding-top:12px}summary{cursor:pointer;font-size:12px;color:var(--accent);list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:16px;line-height:1.4}details[open]>summary:after{content:"−"}details p,details ul{font-size:13px;line-height:1.9;color:var(--muted);margin:14px 0 0}details ul{padding-left:18px}details li+li{margin-top:7px}.benchmark{border-left:1px solid var(--line);padding:10px 0 0 34px;display:flex;flex-direction:column;justify-content:center}.benchmark .number{font:48px var(--serif);color:var(--accent);letter-spacing:-.04em;margin:6px 0}.benchmark .number small{font-size:20px}.benchmark p{font-size:12px;color:var(--muted)}.bar-pair{margin:22px 0 12px;display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:75px 1fr 40px;align-items:center;gap:8px;font-size:11px}.bar{height:7px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{height:100%;display:block;background:var(--accent);border-radius:4px}.bar-row:first-child .bar i{opacity:.4}.benchmark .note{font-size:10px;line-height:1.7}.metric-inline{font:27px var(--serif);color:var(--accent);margin:22px 0 2px}.metric-caption{color:var(--muted);font-size:11px}.project-visual{display:flex;align-items:center;gap:8px;margin:24px 0;color:var(--accent);font:11px var(--mono)}.project-visual span{padding:10px 11px;border:1px solid var(--line);border-radius:5px;background:var(--soft)}.project-visual i{font-style:normal;color:var(--muted)}
-.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}.research-list{border-top:1px solid var(--line)}.paper{display:grid;grid-template-columns:145px 1fr 100px;gap:25px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}.paper h3{font:23px var(--serif);margin-bottom:8px}.paper p{font-size:13px;color:var(--muted);max-width:720px}.paper-meta{font-size:11px;color:var(--muted)}.paper-meta .tag{display:inline-block;margin-bottom:8px}.paper>.text-link{justify-self:end;white-space:nowrap}.paper details{max-width:720px}.experience-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:64px}.timeline{border-left:1px solid var(--line);margin-left:4px;padding-left:26px}.timeline-item{position:relative;padding:0 0 32px}.timeline-item:before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;background:var(--bg);border:2px solid var(--accent);border-radius:50%}.timeline-item .date{font:11px var(--mono);color:var(--muted)}.timeline-item h3{font-size:17px;margin:8px 0}.timeline-item .role{font-size:12px;color:var(--accent);margin-bottom:8px}.timeline-item p{font-size:13px;color:var(--muted)}.education-card{border:1px solid var(--line);border-radius:12px;padding:23px;margin-bottom:15px;background:var(--surface)}.education-card h3{font-size:19px;margin:13px 0 5px}.education-card p{font-size:12px;color:var(--muted)}.edu-stat{display:flex;gap:28px;border-top:1px solid var(--line);margin-top:17px;padding-top:15px;font-size:12px}.edu-stat b{font:24px var(--serif);color:var(--accent);margin-right:5px}.subhead{font-size:18px;margin:0 0 24px}.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid var(--line);padding-top:25px}.skill h3{font-size:14px;margin-bottom:12px}.skill p{font-size:13px;color:var(--muted);line-height:2}.awards{display:grid;grid-template-columns:1fr 1fr;gap:0 45px}.award{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:18px 0;font-size:13px}.award strong{font-size:12px;font-weight:500;color:var(--accent);white-space:nowrap}.honor-note{margin-top:28px;font-size:13px;color:var(--muted);line-height:2}.honor-note strong{color:var(--ink);font-weight:500}.writing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.writing{display:block;border-top:1px solid var(--ink);padding:26px 0}.writing .eyebrow{color:var(--muted)}.writing h3{font:28px var(--serif);margin:20px 0 12px;display:flex;justify-content:space-between}.writing h3 span{transition:transform .2s}.writing:hover h3 span{transform:translate(4px,-4px)}.writing p{font-size:13px;color:var(--muted);margin-bottom:25px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.about-grid p{font-size:14px;line-height:2;color:var(--muted);margin-bottom:14px}.about-grid strong{color:var(--ink);font-weight:500}.interests{display:flex;gap:10px;flex-wrap:wrap}.interests span{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:5px 13px}.sports-links{display:flex;gap:20px;margin:20px 0}.quote{padding:22px 0 22px 22px;border-left:2px solid var(--accent);font:18px/1.9 var(--serif);margin:0 0 20px}.contact{padding:60px;border-radius:18px;background:var(--hero);color:var(--hero-ink);display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact .eyebrow{color:#c0ceb9}.contact h2{font:52px var(--serif);margin:16px 0}.contact p{font-size:13px;color:#c4d0bd}.contact-right{display:flex;flex-direction:column;justify-content:center;align-items:start}.email{font:clamp(18px,2vw,24px) var(--serif);border-bottom:1px solid #768773;padding-bottom:8px;overflow-wrap:anywhere}.contact-actions{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}.contact-actions a,.contact-actions button{color:#dbe5d4;font-size:12px;border:0;padding:0}.contact-actions a:hover,.contact-actions button:hover{color:var(--gold)}.copy-status{min-height:24px;font-size:12px;color:var(--gold);margin-top:10px}.archive{margin:35px 0;color:var(--muted)}.archive summary{color:var(--muted)}.archive ol{padding-left:22px;font-size:12px;line-height:2}.archive li{margin:10px 0}.footer{display:flex;justify-content:space-between;gap:20px;padding:25px 0 35px;border-top:1px solid var(--line);font:11px/1.8 var(--mono);color:var(--muted)}.back-top{position:fixed;bottom:25px;right:24px;z-index:10;background:var(--surface);border:1px solid var(--line);border-radius:50%;height:40px;width:40px;display:grid;place-items:center;box-shadow:0 3px 12px #00000008}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(min-width:1600px){.hero-grid{padding-top:75px;padding-bottom:75px}}
-@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.nav{gap:18px}.nav-links{gap:16px}.brand small{display:none}.hero-grid{gap:30px}.hero-copy{font-size:16px}.lab{padding:22px;min-height:340px}.hero-title{font-size:66px}.experience-layout{gap:35px}.project.featured{gap:25px}.benchmark{padding-left:24px}.contact{padding:40px}}
-@media(max-width:760px){html{scroll-padding-top:85px}.wrap{width:calc(100% - 36px)}.nav{height:66px}.menu-toggle{display:grid}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:17px 22px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap;gap:9px 25px}.nav-links.open{display:flex}.nav-links a{font-size:14px;padding:8px}.hero{padding-top:32px}.hero-top{padding-bottom:18px}.hero-top .mono{font-size:9px;letter-spacing:.04em}.status{font-size:10px}.hero-grid{grid-template-columns:1fr;padding:34px 0;gap:30px}.hero-title{font-size:62px}.hero-copy{font-size:17px;margin-top:24px}.hero-sub{font-size:13px}.lab{min-height:0}.lab svg{height:190px}.fact{padding:19px 7px 19px 0}.fact+.fact{padding-left:14px}.fact b{font-size:24px;display:block}.fact span{font-size:11px}.fact small{font-size:9px}.section{padding:56px 0}.section-head{align-items:start;flex-direction:column;gap:12px;margin-bottom:25px}h2{font-size:29px}.project-grid,.project.featured,.experience-layout,.skills-grid,.writing-grid,.about-grid,.contact{grid-template-columns:1fr}.project,.project.featured{padding:23px}.project.featured{gap:25px}.benchmark{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.benchmark .number{font-size:43px}.project h3{font-size:27px}.project h3.cn{font-size:20px}.paper{grid-template-columns:1fr;gap:12px;padding:24px 0}.paper-meta{display:flex;gap:12px;align-items:center}.paper-meta .tag{margin:0}.paper>.text-link{justify-self:start}.paper h3{font-size:22px}.experience-layout{gap:32px}.awards{grid-template-columns:1fr}.skills-grid{gap:24px}.writing-grid{gap:12px}.writing{padding:22px 0}.about-grid{gap:24px}.contact{padding:30px 24px;gap:25px}.contact h2{font-size:43px}.contact-right{min-width:0}.email{font-size:22px}.footer{font-size:10px;flex-wrap:wrap}.filter-count{width:100%;margin-left:0}.back-top{right:15px;bottom:15px}.project-visual span{padding:9px}.about-grid .quote{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-@media print{.header,.filters,.nav-tools,.back-top,.actions,.contact-actions,.archive{display:none!important}:root{--bg:white;--surface:white;--ink:#111;--muted:#444;--line:#ccc;--accent:#234a34}body{font-size:11px}.wrap{width:100%}.section{padding:25px 0}.hero{padding:0}.hero-grid{padding:25px 0}.lab{display:none}.hero-grid{grid-template-columns:1fr}.project,.paper,.timeline-item{break-inside:avoid}.project[hidden]{display:block!important}.contact{background:white;color:#111;border:1px solid #ccc;padding:25px}.contact p,.contact .eyebrow{color:#444}}
-
-/* v6 — original styling, informed by Fuwari's sidebar/card layout and academic reading patterns. */
-:root{--bg:#edf1f7;--surface:#fff;--ink:#202a3e;--muted:#5c6980;--line:#dce3ee;--accent:#285dc4;--soft:#edf3ff;--hero:#172f58;--hero-ink:#f6f8ff;--gold:#a9c9ff;--radius:20px}
-:root[data-theme=dark]{--bg:#101724;--surface:#192335;--ink:#edf2fc;--muted:#a9b7ce;--line:#30415b;--accent:#a4c4ff;--soft:#243651;--hero:#172e52;--hero-ink:#f6f8ff;--gold:#bdd4ff}
-body{background:var(--bg);line-height:1.85}
-.header{background:var(--surface);box-shadow:0 1px 12px #19335d05}
-.nav.wrap{width:min(1380px,calc(100% - 64px));height:72px}
-.brand-symbol{border:0;background:var(--soft);color:var(--accent);border-radius:11px;font-weight:700}
-.nav-links a{font-weight:500}.nav-links a[aria-current]:after{border-radius:2px;height:3px}
-.reading-progress{height:3px;position:absolute;bottom:-2px;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent);pointer-events:none}
-.site-layout{max-width:1380px;margin:32px auto 0;padding:0 32px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;align-items:start}
-.profile-rail{position:sticky;top:98px;display:grid;gap:16px;max-height:calc(100dvh - 118px);overflow:auto;scrollbar-width:thin}
-.profile-card,.rail-index{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
-.profile-mark{height:106px;background:var(--soft);border-radius:14px;display:grid;place-items:center;color:var(--accent);font:italic 58px Georgia,serif;position:relative;margin-bottom:20px}
-.profile-mark:after{content:"";position:absolute;bottom:12px;right:12px;width:8px;height:8px;background:var(--accent);border-radius:50%}
-.profile-card h2{font:650 22px var(--sans);letter-spacing:0}.profile-card .roman{font:12px var(--mono);margin-top:5px;color:var(--muted)}
-.profile-card p{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.9}
-.profile-social{display:flex;gap:8px;margin-top:18px}.profile-social a{background:var(--soft);color:var(--accent);border-radius:8px;padding:6px 11px;font-size:12px}
-.rail-heading{font:11px var(--mono);letter-spacing:.1em;color:var(--muted);margin-bottom:15px}.rail-index a{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;margin:2px -10px;border-radius:8px;font-size:12px;color:var(--muted)}
-.rail-index a:hover,.rail-index a[aria-current]{background:var(--soft);color:var(--accent)}.rail-index a span{font:10px var(--mono);opacity:.8}
-.rail-note{font-size:11px;color:var(--muted);padding:0 16px}
-#main{min-width:0}.wrap{width:100%;max-width:none}.hero{padding:30px;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.hero-top{padding-bottom:18px}.hero-top .mono{font-size:9px;letter-spacing:.08em}.status{font-size:10px}
-.hero-grid{padding:35px 0;gap:24px;grid-template-columns:1.2fr 1fr}
-.hero-title{font:650 clamp(42px,4.1vw,60px)/1.16 var(--sans);letter-spacing:-.04em}.hero-title span{font:italic 28px/1.2 var(--serif);margin-top:12px;color:var(--muted)}
-.hero-copy{font-size:16px;margin-top:24px}.hero-sub{font-size:12px;margin:13px 0 23px;max-width:420px}
-.button{border-radius:10px;gap:15px;padding:10px 15px;font-weight:500}.button.primary{background:#285dc4;border-color:#285dc4;color:white}
-.lab{border-radius:16px;min-height:295px;padding:20px;background:var(--hero)}.lab svg{height:175px;margin:10px 0}.lab-head .eyebrow{font-size:9px}.lab-head{color:#d3e2fc}.lab-bottom{border-color:#59759c}.lab-bottom p{font-size:17px}.lab-bottom span{font-size:8px;color:#c6d7f0}
-.fact{padding:20px 10px 0 0}.fact+.fact{padding:20px 8px 0 18px;border-left:0}.fact b{font:600 25px var(--sans);letter-spacing:-.05em;display:block}.fact span{font-size:11px;display:block;margin-top:4px}.fact small{font-size:9px}.hero-foot{border-bottom:0}
-.section{padding:32px;margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:22px}.band{background:var(--surface)}
-.section-head{margin-bottom:25px;gap:20px}.section-label{font-size:9px;letter-spacing:.1em;margin-bottom:10px}.section-label:before{width:4px;height:14px;border-radius:4px}.section-head>p{font-size:12px;max-width:270px}
-h2{font:650 25px/1.4 var(--sans);letter-spacing:-.025em}
-.project-grid{gap:16px}.project{border-radius:14px;padding:24px;background:var(--surface);border-color:var(--line)}.project.featured{padding:25px;gap:24px;background:var(--soft)}
-.project:hover{box-shadow:0 10px 30px #233c6910;border-color:var(--accent)}
-.project-top{margin-bottom:17px;flex-wrap:wrap;gap:8px}.project-top .eyebrow{font-size:9px}.project h3{font:650 25px var(--sans);letter-spacing:-.04em}.project h3.cn{font-size:18px;line-height:1.5;letter-spacing:0}
-.subtitle{font-size:12px;margin-bottom:14px}.description{font-size:13px}.project-bottom{flex-wrap:wrap;font-size:10px}.tags span{font-size:10px}.tags{gap:5px;margin:17px 0}.tag{font-size:10px;border-radius:6px}.metric-inline{font:600 24px var(--sans);letter-spacing:-.04em}.benchmark{padding-left:23px}.benchmark .number{font-size:37px}.benchmark .note{font-size:10px}
-.project-visual{flex-wrap:wrap;gap:5px}.project-visual span{padding:8px;font-size:10px}
-.project-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:0 12px;margin-bottom:14px}
-.project-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}.project-search svg{color:var(--muted);flex-shrink:0}
-.project-search input{width:100%;min-width:0;border:0;outline:none;background:transparent;color:var(--ink);font:13px var(--sans);padding:13px 0;line-height:1.5}
-.project-search input::placeholder{color:var(--muted)}.project-search button{border:0;border-radius:6px;font-size:11px;white-space:nowrap;padding:5px 8px;color:var(--accent)}.project-search button:hover{background:var(--soft)}
-.filters{gap:6px}.filter{padding:6px 12px;border-radius:8px;font-size:11px}.filter[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}.filter-count{font-size:10px}
-.empty-state{padding:32px 20px;text-align:center;background:var(--soft);border-radius:12px;font-size:13px;color:var(--muted)}
-.paper{grid-template-columns:115px minmax(0,1fr) 72px;gap:20px}.paper h3{font:600 18px/1.55 var(--sans);letter-spacing:-.02em}.paper p{font-size:12px}.paper>.text-link{font-size:12px}.paper-meta{font-size:10px}
-.experience-layout{gap:30px;grid-template-columns:1.2fr 1fr}.timeline-item h3{font-size:16px;line-height:1.5}.timeline-item p{font-size:12px}.education-card{background:var(--bg);padding:20px;border-radius:14px}.education-card h3{font-size:17px}
-.skills-grid{gap:20px}.skill p{font-size:12px;overflow-wrap:anywhere}.award{font-size:12px;gap:12px}.award strong{font-size:11px}.awards{gap:0 26px}
-.writing-grid{gap:16px}.writing{padding:23px;border:1px solid var(--line);border-radius:14px;background:var(--bg);transition:border-color .2s,transform .2s}.writing:hover{border-color:var(--accent);transform:translateY(-3px)}
-.writing .eyebrow{font-size:9px}.writing h3{font:600 23px var(--sans);margin:18px 0 12px}.writing p{font-size:12px;margin-bottom:18px}
-.about-grid{gap:30px}.about-grid p{font-size:13px}.quote{font-size:18px}.contact{margin-top:24px;padding:35px;gap:25px;background:var(--hero);border-radius:22px}.contact h2{font-size:43px}.contact p{color:#c6d7f0}.contact .eyebrow{color:#c6d7f0}.email{font-size:20px;border-color:#7290ba}.contact-actions{gap:14px}.contact-actions a,.contact-actions button{color:#dce8ff;font-size:11px}
-.archive{padding:20px 25px;margin:24px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px}.footer{padding:20px 4px 30px;font-size:9px}.design-sources{font-size:11px;margin-top:15px}.design-sources a{text-decoration:underline;text-underline-offset:3px}
-@media(min-width:1600px){.hero-grid{padding:42px 0}}
-@media(max-width:1180px){.site-layout{grid-template-columns:200px minmax(0,1fr);padding:0 24px;gap:18px}.profile-card,.rail-index{padding:20px}.hero{padding:26px}.hero-grid{grid-template-columns:1fr}.lab{display:none}.hero-title{font-size:56px}.project.featured{grid-template-columns:1fr}.benchmark{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.section{padding:25px}.project-grid{grid-template-columns:1fr}.project.featured{grid-column:auto}.experience-layout{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:10px}.skills-grid{grid-template-columns:1fr}.skill p{line-height:2.1}.contact{grid-template-columns:1fr}.paper{grid-template-columns:100px minmax(0,1fr)}.paper>.text-link,.paper>span.paper-meta{grid-column:2;justify-self:start}}
-@media(max-width:900px){.site-layout{grid-template-columns:minmax(0,1fr);max-width:780px}.profile-rail{display:none}.nav.wrap{width:calc(100% - 48px)}.hero-grid{grid-template-columns:1.15fr 1fr}.lab{display:block;min-height:280px;padding:16px}.hero-title{font-size:48px}.hero-copy{font-size:14px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project.featured{grid-column:1/-1;grid-template-columns:1.1fr 1fr}.benchmark{border-top:0;border-left:1px solid var(--line);padding:0 0 0 20px}.section-head{flex-direction:row;align-items:end}.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.skill p br{display:initial}.experience-layout{grid-template-columns:1.2fr 1fr}.contact{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.nav.wrap{width:calc(100% - 32px);height:66px}.site-layout{padding:0 14px;margin-top:18px}.hero{padding:22px}.hero-grid{grid-template-columns:1fr;padding:26px 0;gap:25px}.hero-title{font-size:48px}.hero-copy{font-size:16px}.hero-top{gap:12px;align-items:start}.hero-top .mono{font-size:8px;max-width:160px}.status{font-size:9px;white-space:nowrap}.lab{display:none}.fact b{font-size:22px}.fact+.fact{padding-left:8px}.fact small{font-size:8px}.fact span{font-size:10px}.section{padding:22px;margin-top:18px;border-radius:18px}.section-head{flex-direction:column;align-items:start;gap:10px}h2{font-size:24px}.project-grid,.project.featured,.skills-grid,.experience-layout,.writing-grid,.contact{grid-template-columns:1fr}.project.featured{grid-column:auto}.project,.project.featured{padding:20px}.benchmark{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.filter-count{width:100%;margin-top:3px}.paper{grid-template-columns:1fr;gap:12px}.paper>.text-link,.paper>span.paper-meta{grid-column:auto}.paper-meta{flex-wrap:wrap}.paper h3{font-size:17px;overflow-wrap:anywhere}.writing{padding:20px}.award{align-items:start}.award strong{white-space:normal;text-align:right;min-width:70px}.contact{padding:28px 23px;margin-top:18px}.contact h2{font-size:37px}.email{font-size:19px}.archive{padding:18px 20px}.profile-card{display:none}.nav-links{top:66px}.about-grid{grid-template-columns:1fr}}
-@media print{.site-layout{display:block;padding:0;margin:0}.profile-rail,.reading-progress,.project-search,.empty-state{display:none!important}.section,.hero{border:0;padding:12px 0;margin:0}.project-grid{display:block}.project{margin-bottom:12px}.contact{background:white;color:#111}.contact p{color:#444}}
-
-</style>
+<meta property="og:image" content="https://leegensteven.github.io/LeeBlog/assets/share.jpg">
+<link rel="canonical" href="https://leegensteven.github.io/LeeBlog/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mashan.ttf" as="font" type="font/ttf" crossorigin>
+<title>李金城 · LeeBlog — 大模型算法与 Agent 开发</title>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem('lee-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script src="blog.js" defer></script>
+<script src="landscape.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">跳至主要内容</a>
-<header class="header"><nav class="nav wrap" aria-label="主导航">
-<a class="brand" href="#hero" aria-label="李金城，首页"><span class="brand-symbol" aria-hidden="true">L</span>李金城 <small>LEE JINCHENG</small></a>
-<div class="nav-links" id="navigation"><a href="#projects">项目</a><a href="#research">研究</a><a href="#experience">经历</a><a href="#insights">文章</a><a href="#about">关于</a><a href="#contact">联系</a></div>
-<div class="nav-tools"><button class="icon-button" id="theme-toggle" aria-label="切换至深色主题" aria-pressed="false"><svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><button class="icon-button menu-toggle" id="menu-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-</nav><div class="reading-progress" id="reading-progress" aria-hidden="true"></div></header>
-<div class="site-layout"><aside class="profile-rail" aria-label="个人名片与栏目导航"><div class="profile-card"><div class="profile-mark" aria-hidden="true">Lee.</div><h2>李金城</h2><div class="roman">JINCHENG LI</div><p>电子科技大学 · 硕士在读<br>大模型算法 & Agent 开发<br>成都，中国</p><div class="profile-social"><a href="https://github.com/LeegenSteven" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#contact">联系我 ↗</a></div></div><nav class="rail-index" aria-label="栏目索引"><div class="rail-heading">EXPLORE / 内容索引</div><a href="#projects">项目实践 <span>09</span></a><a href="#research">研究与论文 <span>05</span></a><a href="#experience">经历与教育 <span>→</span></a><a href="#skills">技术积累 <span>→</span></a><a href="#honors">竞赛与荣誉 <span>→</span></a><a href="#insights">文章与思考 <span>02</span></a><a href="#about">关于我 <span>→</span></a></nav><p class="rail-note">Research. Build. Iterate.<br>记录问题，也记录探索的过程。</p></aside><main id="main">
-<section class="hero wrap" id="hero" aria-labelledby="hero-name">
-<div class="hero-top"><span class="mono">A PERSONAL FIELD NOTE / 个人研究与实践</span><span class="status">电子科技大学 · 硕士在读</span></div>
-<div class="hero-grid"><div><h1 class="hero-title" id="hero-name">李金城<span>Lee Jincheng.</span></h1><p class="hero-copy">让模型更高效，让 Agent 更可靠。<br>把<strong>算法想法</strong>做成<strong>可运行的系统</strong>。</p><p class="hero-sub">关注大模型推理优化、智能体与口令安全。这里记录我的研究、工程实践，以及技术之外的思考。</p><div class="actions"><a class="button primary" href="#projects">探索我的项目 <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/LeegenSteven" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
-<div class="lab"><div class="lab-head"><span class="eyebrow">IDEAS → SYSTEMS</span><span class="dots" aria-hidden="true">···</span></div><svg viewBox="0 0 430 215" role="img" aria-labelledby="lab-title"><title id="lab-title">抽象研究路径：从想法出发，经过实验分支，汇聚为系统</title><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#7b9dc8" opacity=".3"/></pattern></defs><rect width="430" height="215" fill="url(#grid)"/><g fill="none" stroke="#9bbce6" stroke-width="1.3"><path d="M40 110H110L177 49H245L310 110H389M110 110L177 110H310M110 110L177 170H245L310 110"/><path d="M177 49V170M245 49V170" stroke-dasharray="3 5" opacity=".4"/><circle cx="310" cy="110" r="30" opacity=".3"/><circle cx="310" cy="110" r="42" opacity=".15"/></g><g fill="#172f58" stroke="#bad3f4" stroke-width="1.5"><circle cx="40" cy="110" r="7"/><circle cx="110" cy="110" r="7"/><circle class="lab-node" cx="177" cy="49" r="7"/><circle class="lab-node" cx="177" cy="110" r="7"/><circle class="lab-node" cx="177" cy="170" r="7"/><circle cx="245" cy="49" r="7"/><circle cx="245" cy="110" r="7"/><circle cx="245" cy="170" r="7"/><circle cx="389" cy="110" r="7"/></g><circle cx="310" cy="110" r="10" fill="#a9c9ff"/><g fill="#d5e4fa" font-family="monospace" font-size="9" letter-spacing="1"><text x="22" y="140">IDEA</text><text x="166" y="25">EXPLORE</text><text x="285" y="177">VALIDATE</text><text x="357" y="140">BUILD</text></g></svg><div class="lab-bottom"><p>Research. Build. Iterate.</p><span>算法 / 系统 / 实践</span></div></div></div>
-<div class="hero-foot"><div class="fact"><b>2028</b><span>硕士毕业</span><small>UESTC · 信息与软件学院</small></div><div class="fact"><b>1.526×</b><span>DraftBridge 最高加速比</span><small>相较 DFlash · A100 · 代码编辑与修复</small></div><div class="fact"><b>TIFS</b><span>KAPG 已录用</span><small>CCF-A · 知识增强口令猜测</small></div></div>
-</section>
-<section class="section wrap" id="projects" aria-labelledby="projects-title"><div class="section-head"><div><div class="section-label eyebrow">01 / SELECTED & ALL WORK</div><h2 id="projects-title">从研究，到真实场景。</h2></div><p>推理优化、智能体与安全算法。<br>每个项目，都有一个值得解决的问题。</p></div>
-<div class="project-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><label class="sr-only" for="project-query">搜索项目名称、技术或描述</label><input id="project-query" type="search" placeholder="搜索项目、技术或关键词，例如 Agent、RAG…" autocomplete="off"><button id="clear-query" type="button" hidden>清除</button></div><div class="filters" role="group" aria-label="按方向筛选项目"><button class="filter" data-filter="all" aria-pressed="true">全部项目 <span>9</span></button><button class="filter" data-filter="systems" aria-pressed="false">推理与系统</button><button class="filter" data-filter="agent" aria-pressed="false">Agent</button><button class="filter" data-filter="security" aria-pressed="false">安全与算法</button><span class="filter-count" id="filter-count" role="status" aria-live="polite">展示全部 9 个项目</span></div>
-<p id="project-empty" class="empty-state" hidden>没有找到匹配的项目，试试其他关键词或切换至“全部项目”。</p><div class="project-grid">
-<article class="project featured" data-category="systems"><div><div class="project-top"><span class="eyebrow muted">01 / INFERENCE</span><span class="tag green">ACL 在投</span></div><h3>DraftBridge</h3><p class="subtitle">神经草稿与上下文检索协同的推测解码</p><p class="description">用神经草稿前缀，在提示词与已生成文本中寻找可复用的续写。将检索候选接入验证树，在不增加草稿模型前向计算次数的前提下，提高一次验证接受的 token 数。</p><div class="tags"><span>Speculative Decoding</span><span>Trigram Index</span><span>Tree Verification</span></div><div class="project-bottom"><span>独立完成代码、实验与论文</span><span>2026.08—10</span></div><details><summary>方法与实验细节</summary><ul><li>合并神经候选与检索候选的共享前缀，按生成收益与验证成本分配树状验证预算。</li><li>实现支持增量更新的紧凑 trigram 索引，降低候选构建开销。</li><li>单张 A100 上，Llama-3.1-8B 与 Qwen3-8B 在代码编辑、修复任务中，相较 DFlash 的端到端加速比为 1.258–1.526×；Llama-3.1-8B 在 Spec-Bench 上为 1.186×。</li></ul></details></div><div class="benchmark"><span class="eyebrow muted">MEASURED SPEEDUP</span><div class="number">1.258–1.526<small>×</small></div><p>代码编辑与修复 · 端到端加速比</p><div class="bar-pair" aria-label="Spec-Bench 上 DFlash 为基线 1.000 倍，DraftBridge 为 1.186 倍"><div class="bar-row"><span>DFlash</span><span class="bar"><i style="width:78%"></i></span><span>1.000</span></div><div class="bar-row"><span>DraftBridge</span><span class="bar"><i style="width:92.5%"></i></span><span>1.186</span></div></div><p class="note">条形对比：Spec-Bench / Llama-3.1-8B / 单张 A100。<br>上方区间对应代码编辑与修复任务，不同基准分别展示。</p></div></article>
-<article class="project" data-category="agent"><div class="project-top"><span class="eyebrow muted">02 / GUI AGENT</span><span class="tag green">中兴捧月 · 全国第五</span></div><h3>Mobile GUI Agent</h3><p class="subtitle">截图感知、动作执行与自校验的真机闭环</p><p class="description">基于 Seed2.0Pro、ReAct 与 Plan-and-Solve，仅凭屏幕截图和自然语言指令，通过 ADB 操控 Android 真机，完成跨 App 多步骤任务。</p><div class="metric-inline">800 → 12.3 万 → 9.6 万</div><p class="metric-caption">任务模板 → 步级轨迹 → 清洗后样本</p><div class="tags"><span>VLM</span><span>ReAct</span><span>ADB</span><span>State Memory</span></div><div class="project-bottom"><span>独立开发</span><span>2026.04—06</span></div><details><summary>状态记忆与鲁棒性设计</summary><ul><li>通过 LastEffect、Progress、Task Notes、Recent Steps 记录动作效果、跨页面信息、多目标进度与近期步骤。</li><li>实现 CLICK、SCROLL、TYPE、OPEN、BACK、HOME、WAIT、LONG_PRESS、DOUBLE_CLICK、DRAG、COMPLETE 共 11 类动作，完成解析、坐标归一化、参数校验与执行适配。</li><li>以 TargetBox 纠正坐标，检测重复或无效操作，通过强制滚动、返回等方式恢复，减少误点击、原地循环与过早完成。</li><li>样本经规则过滤和人工抽检，用于错误模式分析和策略迭代。项目获第十六届“中兴捧月”全球精英挑战赛全国第五。</li></ul></details></article>
-<article class="project" data-category="systems agent"><div class="project-top"><span class="eyebrow muted">03 / EDGE SYSTEMS</span><span class="tag">创业项目</span></div><h3>EdgeStack</h3><p class="subtitle">端侧模型部署与推理优化</p><p class="description">面向 To C / To M 场景，由中枢 Server 统一管理端侧 Worker，使具身智能设备能够在原有硬件上更新和管理模型。</p><div class="metric-inline">10–20 h → &lt; 4 h</div><p class="metric-caption">团队部署与推理优化流程的耗时</p><div class="tags"><span>Edge AI</span><span>Agent Optimization</span><span>Server / Worker</span></div><div class="project-bottom"><span>团队创业实践</span><span>2026.08—10</span></div><details><summary>系统设计与优化范围</summary><p>针对 SoC 板载模型更新困难、升级服务往往需要更换设备的问题，团队设计 Agent 自动优化循环，贯通神经网络节点部署与底层算子优化，将原本需要专家 10–20 小时的流程缩短至 4 小时以内。</p></details></article>
-<article class="project" data-category="security"><div class="project-top"><span class="eyebrow muted">04 / GRAPH LEARNING</span><span class="tag">CCF-A 在投</span></div><h3>PARD / HGN</h3><p class="subtitle">配对感知表征蒸馏的定向口令猜测</p><p class="description">构建源—目标字符异构图，编码顺序、编辑对齐和字符匹配关系。由配对图教师学习变换表征，再蒸馏到仅依赖源口令的 Transformer 学生。</p><div class="project-visual" aria-label="配对异构图教师向源端学生蒸馏"><span>Paired Graph</span><i>→</i><span>Distillation</span><i>→</i><span>Student</span></div><div class="tags"><span>PyG</span><span>Distillation</span><span>Beam Search</span></div><div class="project-bottom"><span>独立开发与论文写作</span><span>2026.01—02</span></div><details><summary>图建模、训练与推理</summary><ul><li>以密度感知门控融合不同关系的消息，动态聚合异构节点特征，结合因果解码器建模口令变换。</li><li>两阶段训练图教师与源端学生，联合优化生成损失和表征蒸馏损失；通过正则化与分布对齐应对泛化偏移。</li><li>推理仅使用源端学生与因果解码器，支持批量 Beam Search、Top-K 命中率和多模块消融评测。</li></ul></details></article>
-<article class="project" data-category="security"><div class="project-top"><span class="eyebrow muted">05 / REWARD LEARNING</span><span class="tag">CCF-A 在投</span></div><h3>FeatureGuess</h3><p class="subtitle">自监督奖励学习的口令生成与评估</p><p class="description">将真实口令的局部相似性和全局分布，转化为可学习的奖励信号。通过相似度奖励器、分布奖励器和策略梯度，优化口令生成器。</p><div class="tags"><span>Self-supervised Learning</span><span>Policy Gradient</span><span>VAE</span></div><div class="project-bottom"><span>独立研究 · 毕业设计</span><span>2024.12—2025.06</span></div><details><summary>奖励模块与实验记录</summary><ul><li>相似度奖励器通过对比学习捕获局部模式与变体；分布奖励器通过 VAE 建模整体统计结构；混合方案结合两者。</li><li>两类奖励模块可独立替换，在共享生成与训练协议下比较约束效果，增强模块化与可解释性。</li><li>原简历及博客记录：猜测准确率较主流模型提升 5%–10%。该范围未细分基准与预算，不与 DraftBridge 的性能数据混用。</li></ul></details></article>
-<article class="project" data-category="security"><div class="project-top"><span class="eyebrow muted">06 / KNOWLEDGE AUGMENTATION</span><span class="tag green">TIFS 已录用</span></div><h3>KAPG / KAPSM</h3><p class="subtitle">知识增强的自适应口令猜测与防御</p><p class="description">以 RAG 引入外部语义知识库，降低模型对静态训练数据的依赖。参与 KAPG 代码优化与论文写作，主导开发支持站点级自适应策略的 KAPSM 强度检测器。</p><div class="tags"><span>RAG</span><span>Adaptive Evaluation</span><span>Password Security</span></div><div class="project-bottom"><span>代码优化 · 检测器开发 · 论文写作</span><span>2024.12—2025.02</span></div><details><summary>研究成果与论文入口</summary><p>在多个公开数据集上，KAPG 框架的口令猜测准确率较传统方法提升 15%–20%。KAPSM 将静态评分扩展为按站点调整的自适应评估策略。</p><p><a class="text-link" href="https://arxiv.org/abs/2510.23036" target="_blank" rel="noopener noreferrer">阅读 arXiv 论文 ↗</a></p></details></article>
-<article class="project" data-category="security"><div class="project-top"><span class="eyebrow muted">07 / LANGUAGE MODELS</span><span class="tag">算法工程</span></div><h3 class="cn">大语言模型定向口令猜测</h3><p class="subtitle">GPT / BERT 多阶段生成与评分框架</p><p class="description">基于 GPT 和 BERT 建模口令语义演变，结合规则增强、多维评分、自生成训练循环与强化学习，构建多阶段定向口令猜测系统。</p><div class="tags"><span>Character-level GPT</span><span>BERT</span><span>Hashcat Rules</span></div><div class="project-bottom"><span>代码优化 · 主导系统开发</span><span>2025.03—09</span></div><details><summary>训练数据与多维评分</summary><ul><li>基于数千万条口令数据进行字符级 GPT 预训练，使用 BERT 计算语义相似度。</li><li>引入 Hashcat 规则增强数据；AdvancedPasswordScorer 综合编辑距离、GPT 真实度和 BERT 语义分。</li><li>通过自生成训练循环与强化学习迭代优化；原简历记录在 CSDN 等数据集上优于 UNIGuess 等基线。</li></ul></details></article>
-<article class="project" data-category="security"><div class="project-top"><span class="eyebrow muted">08 / RESEARCH TO PRODUCT</span><span class="tag green">开源项目</span></div><h3>FeaturePSM</h3><p class="subtitle">浏览器插件与口令强度评估 API</p><p class="description">把 FeatureGuess 的研究成果转化为实时反馈：浏览器插件检测用户输入，后端算法服务提供动态强度评分，为缺少安全提示的网站补充保护层。</p><div class="tags"><span>Browser Extension</span><span>Model API</span><span>Cloud Deployment</span></div><div class="project-bottom"><span>独立开发 · Vibe Coding 实践</span><a class="text-link" href="https://github.com/LeegenSteven/FeaturePSM" target="_blank" rel="noopener noreferrer">查看源码 ↗</a></div><details><summary>从研究到服务</summary><p>插件前端与算法后端均已开源。算法服务部署至云端，提供强度评估接口；前端支持实时输入检测与网页嵌入。这也是将毕业设计研究成果工程化的一次完整实践。</p></details></article>
-<article class="project" data-category="systems"><div class="project-top"><span class="eyebrow muted">09 / EARLY EXPLORATION</span><span class="tag">综合设计 · 项目组长</span></div><h3 class="cn">分布式文件系统</h3><p class="subtitle">Java RMI 与多线程文件传输</p><p class="description">基于 RMI 通信框架设计分布式文件系统，实现文件分块持久化、多线程并发上传下载，并以 Java 原生 I/O 完成底层数据传输。</p><div class="tags"><span>Java</span><span>RMI</span><span>Concurrency</span><span>File I/O</span></div><div class="project-bottom"><span>综合设计 · 社团项目</span><span>2022.09—2023.06</span></div></article>
-</div></section>
-<section class="section band" id="research" aria-labelledby="research-title"><div class="wrap"><div class="section-head"><div><div class="section-label eyebrow">02 / RESEARCH INDEX</div><h2 id="research-title">研究与论文</h2></div><p>生成、检索、蒸馏与推理效率。<br>沿着不同问题，探索模型的能力边界。</p></div><div class="research-list">
-<article class="paper"><div class="paper-meta"><span class="tag green">已录用 · CCF-A</span><div>IEEE TIFS</div></div><div><h3>KAPG: Adaptive Password Guessing via Knowledge-Augmented Generation</h3><p>知识增强的自适应口令猜测；参与代码优化与论文写作，主导 KAPSM 检测器开发。</p></div><a class="text-link" href="https://arxiv.org/abs/2510.23036" target="_blank" rel="noopener noreferrer">arXiv ↗</a></article>
-<article class="paper"><div class="paper-meta"><span class="tag">在投</span><div>ACL</div></div><div><h3>DraftBridge</h3><p>将上下文中可复用的续写接入神经草稿验证树；独立完成框架代码、实验与论文。</p></div><span class="paper-meta">推测解码</span></article>
-<article class="paper"><div class="paper-meta"><span class="tag">在投 · CCF-A</span></div><div><h3>PARD</h3><p>配对感知表征蒸馏：以异构图教师学习口令变换表征，以源端学生支持高效推理。</p></div><span class="paper-meta">表征蒸馏</span></article>
-<article class="paper"><div class="paper-meta"><span class="tag">在投 · CCF-A</span></div><div><h3>FeatureGuess</h3><p>通过相似度与分布奖励建模序列级口令特征，将自监督信号用于生成器优化。</p></div><span class="paper-meta">奖励学习</span></article>
-<article class="paper"><div class="paper-meta"><span class="tag">原博客收录</span><div>TDSC 投稿工作</div></div><div><h3>Bridging Short and Long Password Spaces: The LongGuess Framework for Sparse Password Modeling</h3><p>面向稀疏口令建模，连接短口令与长口令空间。原博客记录为 TDSC（CCF-A）在投。</p></div><span class="paper-meta">稀疏建模</span></article>
-</div></div></section>
-<section class="section wrap" id="experience" aria-labelledby="experience-title"><div class="section-head"><div><div class="section-label eyebrow">03 / THE JOURNEY</div><h2 id="experience-title">经历与教育</h2></div><a class="text-link" href="#skills">查看技术栈 ↓</a></div><div class="experience-layout"><div><h3 class="subhead">在实践中积累</h3><div class="timeline">
-<article class="timeline-item"><span class="date">2026.08 — 2026.10</span><h3>水华未来</h3><div class="role">大模型推理优化实习生</div><p>独立开展 DraftBridge 推测解码研究，贯通方案设计、框架实现、性能实验和论文写作，重点优化代码编辑与修复场景。</p></article>
-<article class="timeline-item"><span class="date">2026.08 — 2026.10</span><h3>EdgeStack</h3><div class="role">端侧模型部署与推理优化 · 创业项目</div><p>参与面向端侧设备的模型管理与自动优化实践，探索 Server / Worker 架构以及 Agent 驱动的部署、算子优化流程。</p></article>
-<article class="timeline-item"><span class="date">2024.02 — 2024.07</span><h3>中科院成都信息技术股份有限公司</h3><div class="role">软件开发实习生 · Java 后端</div><p>参与区县政府数据平台需求调研，梳理业务流程；参与小程序和后端模块开发，承担既有平台运维与优化。</p></article>
-<article class="timeline-item"><span class="date">2023.07 — 2023.08</span><h3>成华区教育局</h3><div class="role">运维实习生 · 技装科</div><p>负责软件运维，参与网络教研平台优化和自动化抽签系统运维。</p></article>
-<article class="timeline-item"><span class="date">2022.09 — 2023.06</span><h3>综合设计与社团实践</h3><div class="role">项目组长</div><p>带领分布式文件系统项目实践，完成基于 RMI 的通信、分块存储与并发传输。</p></article>
-</div></div><div id="education"><h3 class="subhead">电子科技大学 · UESTC</h3><article class="education-card"><div class="eyebrow muted">2025.09 — 2028.06 / MASTER</div><h3>硕士 · 推荐免试</h3><p>信息与软件学院 · 系统技术方向 · 全日制</p><div class="edu-stat"><span><b>3.85</b> GPA</span><span><b>10%</b> 年级前</span></div></article><article class="education-card"><div class="eyebrow muted">2021.09 — 2025.06 / BACHELOR</div><h3>本科 · 信息与软件工程</h3><p>系统技术方向 · 全日制</p><div class="edu-stat"><span><b>3.91</b> GPA</span><span><b>15%</b> 年级前</span></div><details><summary>核心课程</summary><p>数据结构与算法、软件工程、软件架构设计、数据库原理、大数据分析。</p></details></article><p class="honor-note"><strong>培养计划</strong><br>华为 AI+ 致远班<br>中兴通讯领军班（领军计划）<br><strong>语言能力</strong> · 英语 CET-6</p></div></div></section>
-<section class="section band" id="skills" aria-labelledby="skills-title"><div class="wrap"><div class="section-head"><div><div class="section-label eyebrow">04 / TOOLKIT</div><h2 id="skills-title">技术积累</h2></div><p>从模型训练与消融评测，到推理系统与算法服务。</p></div><div class="skills-grid"><div class="skill"><h3>模型与算法</h3><p>Python · PyTorch · PyTorch Geometric<br>Transformer · GPT / BERT · 序列生成<br>图神经网络 · 知识蒸馏 · 策略梯度<br>自监督学习 · 对比学习 · VAE · 强化学习</p></div><div class="skill"><h3>推理与智能体</h3><p>推测解码 · KV Cache · 混合精度推理<br>批量 Beam Search · 训练与消融评测<br>视觉语言模型 · ReAct · Agent 状态记忆<br>RAG · 算法服务 API · ADB 真机执行</p></div><div class="skill"><h3>后端与工程</h3><p>Java · Spring Boot · MySQL<br>分布式系统 · RMI · 多线程 · 原生 I/O<br>微信小程序 · 浏览器插件 · 系统运维<br>Git / GitHub · Linux</p></div></div></div></section>
-<section class="section wrap" id="honors" aria-labelledby="honors-title"><div class="section-head"><div><div class="section-label eyebrow">05 / RECOGNITION</div><h2 id="honors-title">竞赛与荣誉</h2></div><p>在算法竞赛、研究与团队实践中不断磨炼。</p></div><div class="awards"><div class="award"><span>“星耀计划”校企实训 · “白杨杯”智能决策<br><small class="muted">电子科技大学专场</small></span><strong>冠军 · 金奖</strong></div><div class="award"><span>中兴捧月极致算法比赛<br><small class="muted">GUI Agent 项目获全国第五</small></span><strong>国家二等奖</strong></div><div class="award"><span>IEEEXTREME 极限编程大赛</span><strong>国家一等奖</strong></div><div class="award"><span>中国高校机器人智能创意大赛</span><strong>国家二等奖</strong></div><div class="award"><span>华为挑战杯</span><strong>国家三等奖</strong></div><div class="award"><span>好创意数字设计大赛 <small class="muted">2024.03</small></span><strong>国家二等奖</strong></div></div><div class="honor-note"><strong>奖学金</strong> · 华为 AI+ 致远班一等奖奖学金（全班第一）；2026–2027 学年研究生学业奖学金一等奖；研究生推荐免试优秀学生奖学金一等奖（2025.09）；本科优秀学生奖学金（2022.10、2024.12）；本科学生标兵奖学金（2023.10）。</div><details><summary>早期荣誉记录</summary><p>旧简历及博客另有 IEEEXTREME 国家三等奖记录，旧博客标注全球前 12%。此处保留早期记录，上方主列表采用最新简历的一等奖信息；未将不同记录合并为同一届成绩。</p></details></section>
-<section class="section band" id="insights" aria-labelledby="insights-title"><div class="wrap"><div class="section-head"><div><div class="section-label eyebrow">06 / WRITING & IDEAS</div><h2 id="insights-title">代码之外，也保持思考。</h2></div><p>关于人工智能、行业发展与个人成长。<br>写下来，让理解更清晰。</p></div><div class="writing-grid"><a class="writing" href="https://zhuanlan.zhihu.com/p/21466966532" target="_blank" rel="noopener noreferrer"><div class="eyebrow">ESSAY 01 / 人工智能</div><h3>AI 的理解 <span aria-hidden="true">↗</span></h3><p>探讨算法本质与机器认知的边界。</p><span class="text-link">在知乎阅读全文 <span aria-hidden="true">↗</span></span></a><a class="writing" href="https://zhuanlan.zhihu.com/p/2002356399959738321" target="_blank" rel="noopener noreferrer"><div class="eyebrow">ESSAY 02 / 行业发展</div><h3>发展理解 <span aria-hidden="true">↗</span></h3><p>关于技术发展与个人成长路径的阶段性思考。</p><span class="text-link">在知乎阅读全文 <span aria-hidden="true">↗</span></span></a></div></div></section>
-<section class="section wrap" id="about" aria-labelledby="about-title"><div class="section-head"><div><div class="section-label eyebrow">07 / BEYOND THE SCREEN</div><h2 id="about-title">关于我，不只有代码。</h2></div></div><div class="about-grid"><div><p>我相信<strong>工程严谨性与算法创造力可以共存</strong>。从口令安全研究，到大模型推理优化与移动端智能体，我喜欢从问题出发，完成算法设计、实验验证与工程落地的全过程。</p><p>我享受从零构建系统，也乐于在已有代码中定位和解决问题。持续关注 AI 安全、机器学习和自然语言处理，通过博客记录阶段性认识。</p><blockquote class="quote">用代码度量复杂性，<br>用算法逼近真实。</blockquote><details><summary>写给自己的提醒</summary><p>坚毅不拔，吃苦耐劳，喜欢迎接新挑战；对工作积极认真、细心负责，善于发现问题、分析问题、解决问题。</p></details></div><div><div class="interests"><span>篮球</span><span>健身</span><span>音乐</span><span>持续学习</span></div><p style="margin-top:22px"><strong>球场上的另一面</strong><br>电子科技大学新生杯篮球比赛冠军、信达篮球杯亚军。团队协作、专注投入与不断复盘，同样影响着我的工作方式。</p><div class="sports-links"><a class="text-link" href="https://sport.uestc.edu.cn/info/1063/2755.htm" target="_blank" rel="noopener noreferrer">校园篮球合影 ↗</a><a class="text-link" href="https://sise.uestc.edu.cn/info/1017/10407.htm" target="_blank" rel="noopener noreferrer">学院新闻报道 ↗</a></div><p><strong>校园参与</strong><br>支部纪检委、团支书；早期简历亦记录党支书经历。</p><details><summary>保留的校园篮球记录</summary><p>旧博客曾以“成电杯 / 信达杯篮球联赛冠军”介绍上述报道。这里保留原报道入口，奖项名称与名次采用最新简历记录。</p></details></div></div></section>
-<section class="wrap" id="contact" aria-labelledby="contact-title"><div class="contact"><div><div class="eyebrow">08 / GET IN TOUCH</div><h2 id="contact-title">Let's build<br>something useful.</h2><p>欢迎交流算法研究、Agent 开发与推理优化。<br>成都，中国 · 电子科技大学</p></div><div class="contact-right"><a class="email" href="mailto:ssqq42852@gmail.com">ssqq42852@gmail.com ↗</a><div class="contact-actions"><button id="copy-email">复制邮箱</button><a href="tel:+8618111457001">+86 181 1145 7001</a><a href="https://github.com/LeegenSteven" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div class="copy-status" id="copy-status" role="status" aria-live="polite"></div></div></div></section>
-<div class="wrap"><details class="archive" id="changelog"><summary><span class="eyebrow">COLOPHON / 网站迭代记录</span></summary><ol reversed><li><strong>v6.0 · 2026.12</strong> — 参考开源博客与学术主页的设计思路，加入侧边个人名片、蓝灰卡片布局、项目关键词搜索、空结果提示与阅读进度条；保留全部项目及历史内容。</li><li><strong>v5.0 · 2026.12</strong> — 内容整合与阅读体验升级：合并两份简历和历史博客，补充推理优化、Agent、算法与创业实践；加入项目筛选、详情展开、深浅主题、移动端导航与键盘支持，保留文章与历史入口。</li><li><strong>v4.0 · 2026.03</strong> — 原版视觉语义重构记录：Three.js 密码特征流云粒子系统、字符解密动画、Lenis 平滑阻尼滚动、磁性导航吸附、SCANNING 增强光标、多层视差网格与动态噪声纹理。</li><li><strong>v3.1 · 2026.03</strong> — 引入知乎个人思考与体育背景，丰富个人主页。</li><li><strong>v3.0 · 2026.02</strong> — 重构交互系统，加入 IntersectionObserver 滚动监控与自定义光标。</li><li><strong>v2.0 · 2025.10</strong> — 响应式重构，适配移动端阅读；模块化内容结构。</li><li><strong>v1.0 · 2025.09</strong> — MVP 上线：纯静态 HTML 部署，确立“个人简历 + 学术主页”核心功能。</li></ol><p>历史版本的设计记录保留于此；当前版本以阅读、可访问性与轻量交互为核心。</p><p class="design-sources">设计参考：<a href="https://github.com/saicaca/fuwari" target="_blank" rel="noopener noreferrer">Fuwari</a> · <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener noreferrer">al-folio</a> · <a href="https://github.com/chrismwilliams/astro-theme-cactus" target="_blank" rel="noopener noreferrer">Astro Cactus</a>。本站为独立静态实现，未移植上述模板代码。</p></details><footer class="footer"><span>© <span id="year">2026</span> 李金城 · Lee Jincheng</span><span>Research. Build. Iterate. / 更新于 2026.12</span></footer></div>
-</main></div><a class="back-top" href="#hero" aria-label="返回顶部" hidden>↑</a>
-<script>
-(()=>{
-const root=document.documentElement,theme=document.getElementById('theme-toggle');
-function syncTheme(){const dark=root.dataset.theme==='dark';theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',dark?'切换至浅色主题':'切换至深色主题');document.querySelector('meta[name="theme-color"]').content=dark?'#101724':'#edf1f7'}
-syncTheme();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lee-theme',root.dataset.theme)}catch(e){}syncTheme()});
-const menu=document.getElementById('menu-toggle'),nav=document.getElementById('navigation');
-function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','展开导航')}
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'收起导航':'展开导航')});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
-document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
-const cards=[...document.querySelectorAll('.project')],filters=[...document.querySelectorAll('[data-filter]')];
+<a class="skip" href="#main">跳到正文</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2.3M12 20.2v2.3M1.5 12h2.3m16.4 0h2.3M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6m0-14.8-1.6 1.6M6.2 17.8l-1.6 1.6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2"/><path d="m4 6.4 7 5.6a1.6 1.6 0 0 0 2 0l7-5.6"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.91-1.37-3.91-1.37-.52-1.36-1.29-1.72-1.29-1.72-1.06-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.79 2.72 1.28 3.38.98.1-.76.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.41.36.79 1.07.79 2.16v3.2c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="m1.5 9 10.5-5L22.5 9 12 14zM5.5 11v5.6q6.5 5 13 0V11M22 9.4v7.2"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><rect x="5.5" y="1.7" width="13" height="20.6" rx="6.5"/><path d="M12 6v4"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.9" transform="rotate(-32 12 12)"/><path d="M5 10.5a7.2 7.2 0 0 1 11.4-4.1M19 13.5a7.1 7.1 0 0 1-11.4 4.1"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="2.8" d="M8.5 6v12m7-12v12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7.5 5 11 7-11 7z" fill="currentColor"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M6.5 11.5l-2 2a4.25 4.25 0 0 0 6 6l3-3m4-4 2-2a4.25 4.25 0 0 0-6-6l-3 3"/></symbol>
+<symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs></svg>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#hero" aria-label="LeeBlog 首页">
+      <svg viewBox="0 0 48 38" fill="none" aria-hidden="true"><circle cx="32.9" cy="7.1" r="4.5" fill="#ff885c"/><path d="m1 31 19-28 6.6 8.8-5.3-3.6L9 29l7.5-2.9 12.1-12.6 4.2 5-8 9.7 9.8-7L47 31.3l-12.5-5.1L22 34l-4.4-4.7L4 34Z" fill="currentColor"/></svg>
+      <span>LeeBlog</span>
+    </a>
+    <nav id="navigation" aria-label="主导航">
+      <a href="#hero" aria-current="location">首页</a><a href="#projects">项目</a><a href="#research">研究</a><a href="#experience">经历</a><a href="#insights">随笔</a><a href="#about">关于</a>
+      <a class="mobile-link" href="#skills">技能</a><a class="mobile-link" href="#honors">荣誉</a><a class="mobile-link" href="#contact">联系我</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-button" id="theme-toggle" aria-label="切换至浅色主题" type="button"><svg class="ico sun"><use href="#i-sun"/></svg><svg class="ico moon"><use href="#i-moon"/></svg></button>
+      <a class="contact-btn" href="#contact"><svg class="ico i-mail" aria-hidden="true"><use href="#i-mail"/></svg> 联系我</a>
+      <button class="icon-button" id="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="展开导航" type="button"><svg class="ico i-menu" aria-hidden="true"><use href="#i-menu"/></svg> <svg class="ico i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+  <section id="hero" aria-labelledby="name">
+    <div class="landscape" aria-hidden="true"><canvas></canvas></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap introduction">
+      <div class="bio">
+        <h1 id="name">李金城<svg class="seal" viewBox="0 0 30 49" aria-hidden="true"><path fill="currentColor" d="M1 2 28 1l1 45-26 2L1 3Z"/><g stroke="#fff3e6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 11Q13 9 15 5q3 4 9 5m-15 2h12m-14 4h16M6 21h18m-9-9v9m-6-4 2 2m10-2-2 2M6 31h6m-3-5v15l-3 1m3-3 3-1m12-9H14v9l-2 5m3-10h4l-1 6-2-1m4-13q0 16 5 17m-1-9q-2 6-7 10m6-17 1 1"/></g></svg></h1>
+        <p class="latin-name" lang="en">Jincheng Li</p>
+        <p class="role">大模型算法与 Agent 开发</p>
+        <p class="education"><svg class="ico i-school" aria-hidden="true"><use href="#i-school"/></svg> 电子科技大学<span>硕士在读</span><span>2028 届</span></p>
+        <div class="actions"><a href="#projects" class="action primary"><svg class="ico i-layers" aria-hidden="true"><use href="#i-layers"/></svg> 查看项目</a><a class="action" href="https://github.com/LeegenSteven" target="_blank" rel="noopener noreferrer"><svg class="ico i-gh" aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a></div>
+      </div>
+    </div>
+    <div class="project-map" role="group" aria-label="精选项目地图">
+      <svg class="paths" aria-hidden="true"><g><path class="route"/><path class="route"/><path class="route"/></g><g><circle class="traveller" r="2.15"/><circle class="traveller" r="1.9"/><circle class="traveller" r="1.6"/></g></svg>
+      <a class="beacon bridge" href="#draftbridge" aria-label="查看 DraftBridge 推测解码项目"><span class="marker"></span><span class="pintext">DraftBridge<small>推测解码 · ACL 在投</small></span></a>
+      <a class="beacon agent" href="#gui-agent" aria-label="查看移动端 GUI Agent 项目"><span class="marker"></span><span class="pintext">GUI Agent<small>中兴捧月 · 全国第五</small></span></a>
+      <a class="beacon edge" href="#edgestack" aria-label="查看 EdgeStack 端侧部署项目"><span class="marker"></span><span class="pintext">EdgeStack<small>端侧部署 · 创业项目</small></span></a>
+    </div>
+    <div class="wrap hero-foot">
+      <a class="scroll" href="#projects"><svg class="ico i-scroll" aria-hidden="true"><use href="#i-scroll"/></svg> 向下滚动</a>
+      <div class="stage-tools"><span class="hint"><svg class="ico i-orbit" aria-hidden="true"><use href="#i-orbit"/></svg> <span>拖动旋转<span class="extra">，点击光点查看项目</span></span></span>
+        <button id="restore" class="round" aria-label="重置视角" title="重置视角" type="button" hidden><svg class="ico i-reset" aria-hidden="true"><use href="#i-reset"/></svg></button>
+        <button id="pause" class="round" aria-label="暂停动画" title="暂停动画" type="button"><svg class="ico i-pause" aria-hidden="true"><use href="#i-pause"/></svg> <svg class="ico i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button id="immersive" class="round" aria-label="沉浸观景" title="沉浸观景" type="button"><svg class="ico i-expand" aria-hidden="true"><use href="#i-expand"/></svg> <svg class="ico i-exit" aria-hidden="true"><use href="#i-exit"/></svg></button>
+      </div>
+    </div>
+  </section>
 
-let selectedCategory='all';
-const query=document.getElementById('project-query'),clearQuery=document.getElementById('clear-query');
-function applyProjectFilter(){
-const term=query.value.trim().toLocaleLowerCase();let count=0;
-cards.forEach(card=>{card.hidden=!(selectedCategory==='all'||card.dataset.category.split(' ').includes(selectedCategory))||!card.textContent.toLocaleLowerCase().includes(term);if(!card.hidden)count++});
-document.getElementById('filter-count').textContent=term?'找到 '+count+' 个匹配项目':selectedCategory==='all'?'展示全部 '+count+' 个项目':'展示 '+count+' 个相关项目';
-document.getElementById('project-empty').hidden=count!==0;clearQuery.hidden=query.value.length===0;
-}
-filters.forEach(button=>button.addEventListener('click',()=>{selectedCategory=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));applyProjectFilter()}));
-query.addEventListener('input',applyProjectFilter);
-clearQuery.addEventListener('click',()=>{query.value='';applyProjectFilter();query.focus()});
+  <section class="wrap chapter" id="projects" aria-labelledby="projects-title">
+    <div class="chapter-title">
+      <h2 id="projects-title">项目实践</h2>
+      <div class="search"><svg class="ico i-search" aria-hidden="true"><use href="#i-search"/></svg><label for="project-query" class="sr-only">搜索项目、技术或关键词</label><input id="project-query" type="search" placeholder="搜索项目、技术或关键词" autocomplete="off"><button type="button" id="clear-query" aria-label="清空搜索" hidden><svg class="ico i-close" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="filter-row">
+      <div class="filters" role="group" aria-label="按领域筛选项目"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="systems" aria-pressed="false">推理与系统</button><button type="button" data-filter="agent" aria-pressed="false">Agent</button><button type="button" data-filter="security" aria-pressed="false">安全与算法</button></div>
+      <span id="results" role="status" aria-live="polite">9 个项目</span>
+    </div>
+    <div class="empty" hidden><p>没找到符合条件的项目</p><button id="reset-filter" class="text-link" type="button">清除筛选，查看全部项目</button></div>
+    <div class="cases">
+      <details class="case major" id="draftbridge" data-category="systems" open>
+        <summary><span class="case-heading"><strong>DraftBridge</strong><span>神经草稿与上下文检索协同的推测解码</span></span><span class="result">ACL 在投</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body">
+          <div class="copy">
+            <p class="byline">2026.08 – 2026.10<span>独立完成框架、实验与论文</span></p>
+            <p>代码编辑时，模型要生成的内容常常已经出现在上下文里。我用神经草稿的前缀，在提示词和已生成的文本中查找可复用的续写。这样能给验证阶段提供更多候选，又无需增加草稿模型的前向计算次数。</p>
+            <p>我把检索候选与神经候选的共享前缀合并成树，按预期生成收益和验证成本分配验证预算。索引采用支持增量更新的紧凑 trigram 结构，减少构建候选的开销。</p>
+            <div class="technologies">Speculative Decoding <i></i> Trigram Index <i></i> Tree Verification</div>
+          </div>
+          <figure class="benchmark" aria-label="DraftBridge 在单张 A100 上相较 DFlash 的端到端加速比">
+            <div class="metrics-tabs" role="group" aria-label="选择测试任务"><button type="button" data-bench="code" aria-pressed="true">代码编辑与修复</button><button type="button" data-bench="spec" aria-pressed="false">Spec-Bench</button></div>
+            <div aria-live="polite" class="chart-wrap">
+              <strong id="speed">1.258–1.526×</strong>
+              <span>相较 DFlash 的端到端加速比</span>
+              <div class="bar-plot"><div class="value-row"><span>DraftBridge</span><div class="measure"><div id="gain-bar"></div></div></div><div class="value-row"><span>DFlash</span><div class="measure"><div class="baseline"></div></div></div></div>
+              <p class="plot-note" id="bench-caption">单张 A100，Llama-3.1-8B 与 Qwen3-8B。条形末端的变色区间表示实测范围，DFlash 基准为 1×。</p>
+            </div>
+            <noscript>在 Spec-Bench 上，Llama-3.1-8B 相较 DFlash 加速 1.186×。</noscript>
+          </figure>
+        </div>
+      </details>
+      <details class="case major" id="gui-agent" data-category="agent">
+        <summary><span class="case-heading"><strong>Mobile GUI Agent</strong><span>从截图到跨 App 操作的 Android 智能体</span></span><span class="result">中兴捧月全国第五</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body">
+          <div class="copy">
+            <p class="byline">2026.04 – 2026.06<span>独立开发</span></p>
+            <p>只给一张屏幕截图和一句自然语言指令，Agent 就要在真机上完成多步任务。我把 Seed2.0Pro、ReAct 和 Plan-and-Solve 组合成决策框架，通过 ADB 操作 Android 设备，每做一步都用新截图检查结果。</p>
+            <p>LastEffect 记录上一步产生的变化，Progress 追踪多个目标，Task Notes 和 Recent Steps 保存跨页面信息与近期步骤。系统支持点击、滚动、输入等 11 类标准动作，用 TargetBox 纠正坐标，遇到重复或无效操作时会尝试滚动或返回。</p>
+            <p>我用清洗后的样本分析错误、迭代策略。项目获第十六届“中兴捧月”全球精英挑战赛全国第五。</p>
+            <div class="technologies">VLM <i></i> ReAct <i></i> ADB <i></i> State Memory</div>
+          </div>
+          <figure class="data-art steps-art">
+            <figcaption>真机任务采集</figcaption>
+            <div class="pipeline"><div><strong>800</strong><span>任务模板</span></div><div><strong>12.3 万</strong><span>步级轨迹</span></div><div><strong>9.6 万</strong><span>清洗后样本</span></div></div>
+            <p>通过规则过滤与人工抽检，保留约 78% 的步级轨迹，用于分析误操作和任务中断。</p>
+          </figure>
+        </div>
+      </details>
+      <details class="case major" id="edgestack" data-category="systems agent">
+        <summary><span class="case-heading"><strong>EdgeStack</strong><span>端侧模型部署与推理优化</span></span><span class="result">团队创业项目</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body">
+          <div class="copy">
+            <p class="byline">2026.08 – 2026.10<span>创业团队成员</span></p>
+            <p>具身智能设备的模型固化在 SoC 上，升级服务常常意味着更换设备。面向 To C 和 To M 场景，我们提出由中枢 Server 统一管理端侧 Worker，让用户在原设备上更新和管理模型。</p>
+            <p>团队用 Agent 把神经网络节点部署、底层算子优化和结果反馈串成自动优化循环。过去需要专家花 10–20 小时完成的部署和推理优化流程，缩短到 4 小时以内。</p>
+            <div class="technologies">Edge AI <i></i> Server / Worker <i></i> Agent Optimization</div>
+          </div>
+          <figure class="data-art hours">
+            <figcaption>一次部署与推理优化的流程耗时</figcaption>
+            <div><strong>10–20 <small>小时</small></strong><span>原专家流程</span></div>
+            <div><strong>4 <small>小时以内</small></strong><span>团队自动优化流程</span></div>
+          </figure>
+        </div>
+      </details>
+      <details class="case" id="pard" data-category="security">
+        <summary><span class="case-heading"><strong>PARD / HGN</strong><span>配对感知表征蒸馏与口令安全研究</span></span><span class="result">CCF-A 在投</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body"><div class="copy"><p class="byline">2026.01 – 2026.02<span>独立开发与论文写作</span></p><p>我研究如何在训练阶段利用配对信息，同时控制推理阶段的模型复杂度。工作涵盖异构图建模、密度感知门控、Transformer 表征蒸馏和多模块消融评测。</p><div class="technologies">PyTorch Geometric <i></i> Transformer <i></i> Knowledge Distillation</div></div></div>
+      </details>
+      <details class="case" id="featureguess" data-category="security">
+        <summary><span class="case-heading"><strong>FeatureGuess</strong><span>自监督奖励学习与口令强度评估</span></span><span class="result">CCF-A 在投</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body"><div class="copy"><p class="byline">2024.12 – 2025.06<span>本科毕业设计，独立开发与论文写作</span></p><p>我把局部相似性和整体分布拆成两个可独立替换的奖励模块，在统一实验条件下研究自监督信号与策略梯度的效果。随后把研究成果做成 <a class="text-link" href="#featurepsm">FeaturePSM 浏览器插件和评估 API</a>，为用户输入提供实时强度反馈。</p><div class="technologies">Self-supervised Learning <i></i> Policy Gradient <i></i> VAE</div></div></div>
+      </details>
+      <details class="case" id="kapg" data-category="security">
+        <summary><span class="case-heading"><strong>KAPG / KAPSM</strong><span>知识增强的自适应口令安全评估与防御</span></span><span class="result">IEEE TIFS 已录用</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body"><div class="copy"><p class="byline">2024.12 – 2025.02<span>代码优化、检测器开发与论文写作</span></p><p>我参与 KAPG 的代码优化与论文写作，主导开发 KAPSM 口令强度检测器，使评估策略能按站点调整。论文报告在多个公开数据集上，KAPG 的准确率较传统方法提升 15%–20%。</p><a class="text-link" href="https://arxiv.org/abs/2510.23036" target="_blank" rel="noopener noreferrer"><svg class="ico i-link" aria-hidden="true"><use href="#i-link"/></svg> 阅读 arXiv 论文</a><div class="technologies">RAG <i></i> Password Security <i></i> Adaptive Evaluation</div></div></div>
+      </details>
+      <details class="case" id="language-models" data-category="security">
+        <summary><span class="case-heading"><strong>GPT / BERT</strong><span>大语言模型与口令安全研究</span></span><span class="result">算法工程</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body"><div class="copy"><p class="byline">2025.03 – 2025.09<span>主导系统开发，参与代码优化</span></p><p>围绕语义变化与口令安全评估，开展字符级语言建模和多维评分研究。项目涵盖模型训练、实验评估与系统实现。</p><div class="technologies">GPT <i></i> BERT <i></i> Representation Learning</div></div></div>
+      </details>
+      <details class="case" id="featurepsm" data-category="security">
+        <summary><span class="case-heading"><strong>FeaturePSM</strong><span>浏览器插件与口令强度评估 API</span></span><span class="result">前后端开源</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body"><div class="copy"><p class="byline">独立开发<span>从毕业设计到在线服务</span></p><p>我把 FeatureGuess 的评估能力封装为云端算法服务和浏览器插件。用户在缺少强度提示的网站输入口令时，插件会实时显示强度评估结果。插件前端与算法后端均已开源。</p><a class="text-link" href="https://github.com/LeegenSteven/FeaturePSM" target="_blank" rel="noopener noreferrer"><svg class="ico i-gh" aria-hidden="true"><use href="#i-gh"/></svg> 查看项目代码</a><div class="technologies">Browser Extension <i></i> Model API <i></i> Cloud Deployment</div></div></div>
+      </details>
+      <details class="case" id="distributed-files" data-category="systems">
+        <summary><span class="case-heading"><strong>分布式文件系统</strong><span>Java RMI 与多线程文件传输</span></span><span class="result">项目组长</span><span class="plus"><svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="case-body"><div class="copy"><p class="byline">2022.09 – 2023.06<span>综合设计与社团实践</span></p><p>我带领小组用 Java RMI 搭建通信框架，实现文件分块持久化和多线程并发上传、下载。底层文件传输采用 Java 原生 I/O。</p><div class="technologies">Java <i></i> RMI <i></i> Concurrency <i></i> File I/O</div></div></div>
+      </details>
+    </div>
+  </section>
+  <section class="tinted" id="research" aria-labelledby="papers-title">
+    <div class="wrap chapter papers">
+      <div class="chapter-title"><h2 id="papers-title">研究与论文</h2></div>
+      <article><div class="venue">IEEE TIFS <small>CCF-A</small></div><div><h3 lang="en">KAPG: Adaptive Password Guessing via Knowledge-Augmented Generation</h3><p>参与代码优化和论文写作，主导站点自适应强度检测器 KAPSM 的开发。</p></div><div class="pub"><span class="accepted">已录用</span><a href="https://arxiv.org/abs/2510.23036" target="_blank" rel="noopener noreferrer" class="text-link"><svg class="ico i-link" aria-hidden="true"><use href="#i-link"/></svg> arXiv</a></div></article>
+      <article><div class="venue">ACL <small>CCF-A</small></div><div><h3><a href="#draftbridge">DraftBridge</a></h3><p>用已有上下文补充神经草稿，研究如何分配树状验证预算。独立完成代码、实验与论文。</p></div><div class="pub">在投</div></article>
+      <article><div class="venue">CCF-A</div><div><h3><a href="#pard">PARD</a></h3><p>研究配对感知的表征蒸馏，比较图模型与轻量学生模型在安全评估中的表现。</p></div><div class="pub">在投</div></article>
+      <article><div class="venue">CCF-A</div><div><h3><a href="#featureguess">FeatureGuess</a></h3><p>研究自监督奖励学习，将实验成果转化为浏览器端的口令强度提示。</p></div><div class="pub">在投</div></article>
+      <article><div class="venue">IEEE TDSC <small>CCF-A</small></div><div><h3 lang="en">Bridging Short and Long Password Spaces: The LongGuess Framework for Sparse Password Modeling</h3><p>连接长短口令空间，研究稀疏数据下的序列建模。</p></div><div class="pub">曾投稿</div></article>
+    </div>
+  </section>
 
-document.getElementById('copy-email').addEventListener('click',async()=>{const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText('ssqq42852@gmail.com');status.textContent='邮箱已复制'}catch(e){status.textContent='请手动复制邮箱：ssqq42852@gmail.com'}});
-const links=[...nav.querySelectorAll('a'),...document.querySelectorAll('.rail-index a')],sections=[...new Set(links.map(a=>document.querySelector(a.getAttribute('href'))))].sort((a,b)=>a.offsetTop-b.offsetTop),back=document.querySelector('.back-top');let ticking=false;
-function updateScroll(){let active=null;sections.forEach(section=>{if(section.getBoundingClientRect().top<=160)active=section.id});links.forEach(a=>{if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});back.hidden=window.scrollY<600;const range=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('reading-progress').style.transform='scaleX('+Math.min(1,Math.max(0,range>0?window.scrollY/range:0))+')';ticking=false}
-window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});updateScroll();window.addEventListener('resize',updateScroll);
-document.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
-</body>
-</html>
+  <section id="experience" class="chapter wrap" aria-labelledby="journey-title">
+    <div class="chapter-title"><h2 id="journey-title">经历与教育</h2><div class="jump-links"><a href="#skills">专业技能</a><a href="#honors">竞赛与荣誉</a></div></div>
+    <div class="journey">
+      <div class="history">
+        <article><time>2026.08 – 2026.10</time><h3>水华未来</h3><p class="position">大模型推理优化实习生</p><p>独立完成 <a href="#draftbridge" class="text-link">DraftBridge</a> 的方案设计、框架实现、性能实验与 ACL 投稿论文，重点优化代码编辑与修复场景。</p></article>
+        <article><time>2026.08 – 2026.10</time><h3>EdgeStack</h3><p class="position">端侧模型部署与推理优化 · 创业项目</p><p>参与端侧模型管理与自动优化方案设计，和团队一起把模型更新、节点部署与底层算子优化串联起来。</p></article>
+        <article><time>2024.02 – 2024.07</time><h3>中科院成都信息技术股份有限公司</h3><p class="position">软件开发实习生 · Java 后端</p><p>参与区县政府数据平台的需求调研和业务流程梳理，开发小程序与后端功能，负责既有平台的部分运维工作。</p></article>
+        <article><time>2023.07 – 2023.08</time><h3>成华区教育局</h3><p class="position">运维实习生 · 技装科</p><p>负责软件运维，参与网络教研平台优化和自动化抽签系统运维。</p></article>
+        <article><time>2022.09 – 2023.06</time><h3>综合设计与社团实践</h3><p class="position">项目组长</p><p>带队设计和实现<a class="text-link" href="#distributed-files">分布式文件系统</a>，完成通信、存储和并发传输模块。</p></article>
+      </div>
+      <aside class="school" aria-label="教育背景">
+        <div class="campus" aria-hidden="true"><svg viewBox="0 0 460 126" preserveAspectRatio="xMidYMid slice" data-art="campus"></svg></div>
+        <h3>电子科技大学</h3><p>信息与软件学院</p>
+        <div class="degree"><time>2025.09 – 2028.06</time><h4>硕士 · 推荐免试</h4><p>GPA 3.85<span>成绩排名前 10%</span></p></div>
+        <div class="degree"><time>2021.09 – 2025.06</time><h4>本科 · 系统技术方向</h4><p>GPA 3.91<span>成绩排名前 15%</span></p></div>
+        <dl><dt>核心课程</dt><dd>数据结构与算法、软件工程、软件架构设计、数据库原理、大数据分析</dd><dt>培养计划</dt><dd>华为 AI+ 致远班、中兴通讯领军班（领军计划）</dd><dt>英语</dt><dd>CET-6</dd></dl>
+      </aside>
+    </div>
+  </section>
+  <section id="skills" class="tinted" aria-labelledby="skills-title">
+    <div class="wrap chapter split">
+      <h2 id="skills-title">专业技能</h2>
+      <dl class="competencies">
+        <div><dt>编程与框架</dt><dd>熟练使用 Python、PyTorch，使用 PyTorch Geometric 构建图模型。</dd></div>
+        <div><dt>模型与算法</dt><dd>Transformer、GPT / BERT、序列生成、图神经网络、知识蒸馏与策略梯度。具备自监督学习、对比学习、VAE、强化学习和消融评测经验。</dd></div>
+        <div><dt>推理与智能体</dt><dd>推测解码、KV Cache、批量 Beam Search、混合精度推理、视觉语言模型、ReAct、Agent 状态记忆、RAG、ADB 真机执行与算法服务 API。</dd></div>
+        <div><dt>后端与工程</dt><dd>Java、Spring Boot、MySQL、RMI、分布式系统、多线程与原生 I/O。参与过微信小程序、浏览器插件开发和 Linux 系统运维，使用 Git 与 GitHub 协作。</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="honors" class="wrap chapter split" aria-labelledby="honors-title">
+    <h2 id="honors-title">竞赛与荣誉</h2>
+    <div>
+      <dl class="awards">
+        <div><dt>“星耀计划”校企实训 · “白杨杯”智能决策<small>电子科技大学专场</small></dt><dd>冠军（金奖）</dd></div>
+        <div><dt>中兴捧月极致算法比赛<small>移动端 GUI Agent 项目获全国第五</small></dt><dd>国家二等奖</dd></div>
+        <div><dt>IEEEXtreme 极限编程大赛</dt><dd>国家一等奖</dd></div>
+        <div><dt>中国高校机器人智能创意大赛</dt><dd>国家二等奖</dd></div>
+        <div><dt>华为挑战杯</dt><dd>国家三等奖</dd></div>
+        <div><dt>好创意数字设计大赛</dt><dd>国家二等奖</dd></div>
+      </dl>
+      <h3 class="aid-title">奖学金</h3>
+      <ul class="scholarships">
+        <li>华为 AI+ 致远班一等奖奖学金，致远班全班第一</li>
+        <li>2026–2027 学年研究生学业奖学金一等奖</li>
+        <li>研究生推荐免试优秀学生奖学金一等奖</li>
+        <li>本科优秀学生奖学金、本科学生标兵奖学金</li>
+      </ul>
+    </div>
+  </section>
+  <section id="insights" class="tinted" aria-labelledby="writing-title">
+    <div class="wrap chapter">
+      <div class="chapter-title"><h2 id="writing-title">文章与随笔</h2></div>
+      <div class="posts">
+        <a href="https://zhuanlan.zhihu.com/p/21466966532" target="_blank" rel="noopener noreferrer">
+          <div class="post-art" aria-hidden="true"><svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" data-art="thinking"></svg></div>
+          <div class="post-title"><h3>AI 的理解</h3><span>知乎全文 <svg class="ico i-link" aria-hidden="true"><use href="#i-link"/></svg></span></div>
+          <p>算法在什么意义上理解了一个问题？我对机器认知边界的思考。</p>
+        </a>
+        <a href="https://zhuanlan.zhihu.com/p/2002356399959738321" target="_blank" rel="noopener noreferrer">
+          <div class="post-art" aria-hidden="true"><svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" data-art="growth"></svg></div>
+          <div class="post-title"><h3>发展理解</h3><span>知乎全文 <svg class="ico i-link" aria-hidden="true"><use href="#i-link"/></svg></span></div>
+          <p>技术变化如何影响个人选择，以及我对成长路径的阶段性思考。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap chapter split" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于我</h2>
+    <div class="about-text">
+      <p>我叫李金城，在成都读研。我喜欢把一个研究问题做成能用的系统，再从它出错的地方寻找下一个问题。</p>
+      <p>做移动端 Agent 时，我常常要回看一串截图。它点到了正确的位置吗？界面真的变了吗？上一个目标完成了吗？这些问题后来成了我设计状态记忆和动作校验的起点。</p>
+      <p>写代码之外，我喜欢篮球、健身和音乐。在电子科技大学，我和队友拿过新生杯篮球比赛冠军、信达篮球杯亚军。我也担任过支部纪检委和团支书。</p>
+      <div class="jump-links"><a href="https://sport.uestc.edu.cn/info/1063/2755.htm" target="_blank" rel="noopener noreferrer"><svg class="ico i-link" aria-hidden="true"><use href="#i-link"/></svg> 校园篮球合影</a><a href="https://sise.uestc.edu.cn/info/1017/10407.htm" target="_blank" rel="noopener noreferrer"><svg class="ico i-link" aria-hidden="true"><use href="#i-link"/></svg> 学院新闻报道</a></div>
+    </div>
+  </section>
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap chapter contact-inner">
+      <div><h2 id="contact-title">联系我</h2><p>欢迎交流推理优化、Agent 开发与算法研究。</p></div>
+      <div class="contact-ways">
+        <div class="email-line"><a href="mailto:ssqq42852@gmail.com">ssqq42852@gmail.com</a><button type="button" id="copy-email" class="round" aria-label="复制邮箱" title="复制邮箱"><svg class="ico i-copy" aria-hidden="true"><use href="#i-copy"/></svg> <svg class="ico i-check" aria-hidden="true"><use href="#i-check"/></svg></button><span role="status" id="copy-status"></span></div>
+        <div class="channels"><a href="tel:+8618111457001">+86 181 1145 7001</a><a href="https://github.com/LeegenSteven" target="_blank" rel="noopener noreferrer"><svg class="ico i-gh" aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a><span><svg class="ico i-location" aria-hidden="true"><use href="#i-location"/></svg> 成都，中国</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="closing"><span>© 2026 李金城 · LeeBlog</span><div><button id="history-toggle" type="button" aria-expanded="false" aria-controls="history-list">网站迭代记录 <svg class="ico i-plus" aria-hidden="true"><use href="#i-plus"/></svg></button><a href="#hero">回到顶部</a></div></div>
+  <div id="history-list" hidden>
+    <dl>
+      <div><dt>v7.0 · 2026.12</dt><dd>用 WebGL 山景连接三个代表项目，加入可切换的推理性能图表，更新研究、教育和个人经历。</dd></div>
+      <div><dt>v6.0 · 2026.12</dt><dd>加入侧边名片、项目搜索和阅读进度条。</dd></div>
+      <div><dt>v5.0 · 2026.12</dt><dd>整合项目、论文、实习与创业经历，增加领域筛选、深浅主题与移动端导航。</dd></div>
+      <div><dt>v4.0 · 2026.03</dt><dd>尝试 Three.js 粒子流、字符解密动画与滚动视差。<a class="text-link" href="old_index.html">浏览历史版本</a></dd></div>
+      <div><dt>v3.1 · 2026.03</dt><dd>引入知乎文章与校园篮球记录。</dd></div>
+      <div><dt>v3.0 · 2026.02</dt><dd>加入滚动监测与自定义光标。</dd></div>
+      <div><dt>v2.0 · 2025.10</dt><dd>完成响应式重构和内容模块化。</dd></div>
+      <div><dt>v1.0 · 2025.09</dt><dd>个人简历与学术主页上线。</dd></div>
+    </dl>
+    <p>早期设计参考 <a href="https://github.com/saicaca/fuwari" target="_blank" rel="noopener noreferrer">Fuwari</a>、<a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener noreferrer">al-folio</a> 和 <a href="https://github.com/chrismwilliams/astro-theme-cactus" target="_blank" rel="noopener noreferrer">Astro Cactus</a>。</p>
+  </div>
+</footer>
+</body></html>
